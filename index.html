@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Cricket Hub - Premium Cricket Store, Jamnagar</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cricketGreen: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        cricketMaroon: {
+                            50: '#fdf2f2',
+                            100: '#fde8e8',
+                            600: '#9b1c1c',
+                            700: '#7f1d1d',
+                            800: '#6b1c2f',
+                            900: '#541221',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom styling for smooth operations -->
+    <style>
+        .slide-active { opacity: 1; transform: scale(1); }
+        .slide-inactive { opacity: 0; transform: scale(1.05); }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans flex flex-col min-h-screen">
+
+    <!-- Top Bar with Store Announcements -->
+    <div class="bg-cricketMaroon-800 text-white py-2 px-4 text-center text-xs md:text-sm font-semibold tracking-wide shadow-inner">
+        🏏 Visit Jamnagar's ultimate cozy Cricket paradise opposite Lakhota Lake! Get up to 15% off Academy Bundles today!
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="bg-cricketGreen-800 text-white p-2.5 rounded-xl shadow-lg group-hover:bg-cricketMaroon-800 transition-colors duration-300">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="6" y1="18" x2="18" y2="6"></line>
+                        <circle cx="18" cy="6" r="2"></circle>
+                        <circle cx="6" cy="18" r="2"></circle>
+                        <path d="M9 9 L15 15"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-black tracking-tight text-cricketGreen-900 group-hover:text-cricketMaroon-800 transition-colors duration-300">THE CRICKET HUB</h1>
+                    <p class="text-xs text-cricketMaroon-700 font-bold tracking-widest uppercase">Elite Gear & Accessories</p>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 font-bold text-slate-700">
+                <a href="#home" class="hover:text-cricketGreen-700 transition-colors py-2 border-b-2 border-transparent hover:border-cricketGreen-700">Home</a>
+                <a href="#shop" class="hover:text-cricketGreen-700 transition-colors py-2 border-b-2 border-transparent hover:border-cricketGreen-700">Shop Gear</a>
+                <a href="#cozy-vibes" class="hover:text-cricketGreen-700 transition-colors py-2 border-b-2 border-transparent hover:border-cricketGreen-700">Our Cozy Shop</a>
+                <a href="#find-us" class="hover:text-cricketGreen-700 transition-colors py-2 border-b-2 border-transparent hover:border-cricketGreen-700">Find Store</a>
+            </nav>
+
+            <!-- Utility Buttons -->
+            <div class="flex items-center gap-4">
+                <!-- Shopping Cart Trigger -->
+                <button onclick="toggleCart()" class="relative p-2.5 text-slate-700 hover:text-cricketGreen-700 transition-colors bg-slate-100 rounded-full hover:bg-slate-200">
+                    <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                    <span id="cart-badge" class="absolute -top-1 -right-1 bg-cricketMaroon-700 text-white font-extrabold text-xs w-5 h-5 rounded-full flex items-center justify-center shadow animate-bounce hidden">0</span>
+                </button>
+                
+                <!-- Mobile Navigation Button -->
+                <button onclick="toggleMobileNav()" class="md:hidden p-2.5 text-slate-700 hover:text-cricketGreen-700 transition-colors bg-slate-100 rounded-full">
+                    <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-nav" class="hidden md:hidden bg-white border-t border-slate-200 py-4 px-4 shadow-xl flex flex-col gap-4 font-bold">
+            <a href="#home" onclick="toggleMobileNav()" class="block py-2 text-slate-800 hover:text-cricketGreen-700">Home</a>
+            <a href="#shop" onclick="toggleMobileNav()" class="block py-2 text-slate-800 hover:text-cricketGreen-700">Shop Gear</a>
+            <a href="#cozy-vibes" onclick="toggleMobileNav()" class="block py-2 text-slate-800 hover:text-cricketGreen-700">Our Cozy Shop</a>
+            <a href="#find-us" onclick="toggleMobileNav()" class="block py-2 text-slate-800 hover:text-cricketGreen-700">Find Store</a>
+        </div>
+    </header>
+
+    <!-- Slider Section with requested docx images -->
+    <section id="home" class="relative bg-slate-950 overflow-hidden h-[320px] sm:h-[450px] md:h-[550px] lg:h-[650px] transition-all duration-500">
+        <!-- Slides -->
+        <div class="absolute inset-0 z-0">
+            <!-- Slide 1: Dark themed neon batsman silhouette -->
+            <div class="absolute inset-0 transition-opacity duration-1000 slide-active" id="slide-0">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-transparent z-10"></div>
+                <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&q=80&w=1600" class="w-full h-full object-cover" alt="Elite Match Field Action">
+                <div class="absolute inset-0 z-20 flex flex-col justify-center px-6 sm:px-12 lg:px-24 text-white max-w-4xl">
+                    <span class="inline-block bg-cricketGreen-700 text-white font-extrabold text-xs uppercase px-3 py-1 rounded-full mb-4 w-fit tracking-widest">COZY JAMNAGAR OUTLET</span>
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-tight">Master Every Delivery</h2>
+                    <p class="mt-4 text-sm sm:text-base md:text-lg text-slate-200">Equip yourself with premium quality products designed by elite international cricket brands. Beautifully picked for cozy Lakeside shopping.</p>
+                    <div class="mt-8 flex gap-4">
+                        <a href="#shop" class="bg-cricketGreen-600 hover:bg-cricketGreen-700 text-white font-bold px-6 py-3 rounded-xl shadow-lg transition-transform hover:-translate-y-1">Explore Shop</a>
+                        <a href="#cozy-vibes" class="bg-white/10 hover:bg-white/20 text-white border border-white/30 font-bold px-6 py-3 rounded-xl transition-colors">Our Cozy Space</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Golden dust batsman silhouette -->
+            <div class="absolute inset-0 transition-opacity duration-1000 slide-inactive opacity-0" id="slide-1">
+                <div class="absolute inset-0 bg-gradient-to-r from
